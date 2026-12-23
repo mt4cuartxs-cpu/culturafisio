@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cultura Fisio · Sede Laureles, Medellín</title>
+  <meta name="description" content="Fisioterapia y rehabilitación en Laureles - Estadio, Medellín. Horarios desde las 6:00 a. m. y agenda directa por WhatsApp.">
+  <meta name="theme-color" content="#1B4D46">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PhysicalTherapy",
+    "name": "Cultura Fisio S.A.S - Sede Laureles",
+    "telephone": "+573218495162",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Cra. 80 #35-09 int 201, Laureles - Estadio",
+      "addressLocality": "Medellín",
+      "addressRegion": "Antioquia",
+      "addressCountry": "CO"
+    },
+    "openingHoursSpecification": [
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Thursday","Friday"],"opens":"06:00","closes":"19:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"06:00","closes":"20:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"06:00","closes":"14:00"}
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #fff;
+      --surface: #eef5f3;
+      --ink: #12211f;
+      --muted: #4b605d;
+      --primary: #1b4d46;
+      --accent: #c2784e;
+      --accent-dark: #a5613b;
+      --line: rgba(27,77,70,.14);
+      --radius: 18px;
+      --ease: cubic-bezier(.22,1,.36,1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, sans-serif;
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 5% 20%, rgba(194,120,78,.06), transparent 22rem),
+        radial-gradient(circle at 95% 70%, rgba(27,77,70,.055), transparent 24rem);
+    }
+    img { max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    .preview-bar { display: none; }
+    .wrap {
+      width: min(1100px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 30px rgba(18,33,31,.025);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 66px;
+    }
+    .brand {
+      color: var(--primary);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: none;
+      gap: 22px;
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 500;
+    }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font: 600 .92rem "Inter", sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 240ms var(--ease), background 240ms var(--ease);
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-accent { background: var(--accent); }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-outline {
+      border: 1px solid rgba(27,77,70,.28);
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(194,120,78,.35);
+      outline-offset: 3px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: 28px;
+      min-height: 580px;
+      padding: 64px 0 58px;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.15;
+    }
+    h1 { max-width: 12ch; font-size: clamp(2.5rem,5.8vw,4.25rem); letter-spacing: -.045em; }
+    h2 {
+      margin-bottom: 10px;
+      color: var(--primary);
+      font-size: clamp(1.55rem,3.2vw,2.2rem);
+    }
+    .hero p {
+      max-width: 55ch;
+      margin: 14px 0 22px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-visual {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: 22px;
+      background: linear-gradient(145deg,#edf5f2,#dbeae6);
+      box-shadow: 0 24px 60px rgba(27,77,70,.14);
+    }
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-badge {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      max-width: calc(100% - 36px);
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 12px;
+      background: rgba(255,255,255,.92);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(18,33,31,.12);
+      backdrop-filter: blur(8px);
+    }
+
+    section { padding: 44px 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      transition: transform 320ms var(--ease);
+      box-shadow: 0 10px 30px rgba(18,33,31,.035);
+    }
+    .care-card { padding: 0; overflow: hidden; }
+    .care-card img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      display: block;
+    }
+    .care-card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+    }
+    .care-card-body .btn { margin-top: auto; }
+    .card:hover { transform: translateY(-3px); }
+    .card h3 { color: var(--ink); font-size: 1.12rem; }
+    .card-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--primary);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+    .panel {
+      padding: clamp(24px,4vw,40px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .booking { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+    details {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    summary {
+      color: var(--primary);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    details p { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
+
+    footer {
+      margin-top: 32px;
+      padding: 32px 0 92px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .88rem;
+      text-align: center;
+    }
+    .wa-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      border-radius: 999px;
+      box-shadow: 0 12px 26px rgba(18,33,31,.22);
+    }
+    .wa-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      fill: currentColor;
+    }
+    .wa-dock { display: inline-flex; width: 56px; height: 56px; padding: 0; }
+    .wa-dock .wa-icon { width: 24px; height: 24px; }
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .progress-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+    .progress-card figure { position: relative; margin: 0; }
+    .progress-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+    }
+    .progress-label {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(18,33,31,.88);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .progress-card-content { padding: 18px 20px 20px; }
+    .progress-card-content h3 { font-size: 1rem; color: var(--primary); }
+    .progress-card-content p { margin: 6px 0 0; color: var(--muted); font-size: .88rem; }
+    .disclaimer {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 640ms var(--ease), transform 640ms var(--ease);
+    }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    @media (min-width: 820px) {
+      .hero { grid-template-columns: 1.2fr .8fr; }
+      .booking { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 580px) {
+      .wrap { width: min(100% - 28px, 1100px); }
+      .nav .btn { min-height: 40px; padding-inline: 14px; }
+      .hero { min-height: auto; padding-top: 44px; }
+      h1 { font-size: 2.55rem; }
+      .outcomes-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn, .card { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">Vista previa preparada por KORA Studio · Datos y fotos sujetos a confirmación del centro.</div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Cultura Fisio Laureles, inicio">Cultura Fisio · Laureles</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#enfoque">Enfoque</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#cita">Agendar</a>
+      </nav>
+      <a class="btn btn-accent" href="#cita">Pedir cita</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero reveal is-visible">
+      <div>
+        <p style="margin:0 0 14px;font-weight:700;color:var(--accent);font-size:.86rem;">Sede Laureles · Medellín · Desde las 6:00 a. m.</p>
+        <h1>Cultura Fisio: rehabilitación con propósito</h1>
+        <p>Recupera movilidad, confianza y bienestar con fisioterapia personalizada y un plan claro para cada etapa de tu proceso.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#cita">
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.59 5.97L.03 24l6.23-1.63a11.98 11.98 0 0 0 5.78 1.47h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41ZM12.05 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.82 9.82 0 0 1-1.51-5.25 9.87 9.87 0 0 1 9.88-9.88 9.8 9.8 0 0 1 6.99 2.9 9.8 9.8 0 0 1 2.89 6.98 9.89 9.89 0 0 1-9.88 9.85Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            Agendar por WhatsApp
+          </a>
+          <a class="btn btn-outline" href="#enfoque">Ver enfoque</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/hero-physiotherapy.jpg" alt="Profesional de salud realizando una atención fisioterapéutica">
+        <span class="hero-badge">Atención personalizada y horarios amplios</span>
+      </div>
+    </section>
+
+    <section id="enfoque" class="reveal">
+      <h2>Áreas de atención</h2>
+      <div class="grid">
+        <article class="card care-card">
+          <img src="assets/evaluation.jpg" alt="Fisioterapeuta realizando una valoración inicial" loading="lazy">
+          <div class="care-card-body">
+            <span class="card-icon" aria-hidden="true">01</span>
+            <div><h3>Valoración inicial</h3><p>Revisión de movilidad y definición de objetivos junto con el equipo profesional.</p></div>
+            <button class="btn btn-outline pick" type="button" data-m="Valoración inicial">Consultar</button>
+          </div>
+        </article>
+        <article class="card care-card">
+          <img src="assets/fracture.jpg" alt="Atención profesional de recuperación postoperatoria" loading="lazy">
+          <div class="care-card-body">
+            <span class="card-icon" aria-hidden="true">02</span>
+            <div><h3>Postoperatorio y fracturas</h3><p>Seguimiento progresivo con educación clara en cada etapa de recuperación.</p></div>
+            <button class="btn btn-outline pick" type="button" data-m="Postoperatorio y fracturas">Consultar</button>
+          </div>
+        </article>
+        <article class="card care-card">
+          <img src="assets/rehabilitation.jpg" alt="Sesión de ejercicio y rehabilitación guiada" loading="lazy">
+          <div class="care-card-body">
+            <span class="card-icon" aria-hidden="true">03</span>
+            <div><h3>Sesiones de control</h3><p>Ajuste de ejercicios y continuidad en horarios tempranos o vespertinos.</p></div>
+            <button class="btn btn-outline pick" type="button" data-m="Sesiones de control">Consultar</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="resultados" class="reveal">
+      <h2>Antes y después del proceso</h2>
+      <p style="max-width:62ch;color:var(--muted);margin:0">Una mirada al camino de recuperación: la evolución depende de cada persona, el diagnóstico y el seguimiento profesional.</p>
+      <div class="outcomes-grid">
+        <article class="progress-card">
+          <figure>
+            <img src="assets/evaluation.jpg" alt="Ejemplo de valoración inicial antes de iniciar el plan" loading="lazy">
+            <span class="progress-label">Antes</span>
+          </figure>
+          <div class="progress-card-content">
+            <h3>Punto de partida</h3>
+            <p>Valoración de movilidad, dolor, hábitos y objetivos personales.</p>
+          </div>
+        </article>
+        <article class="progress-card">
+          <figure>
+            <img src="assets/therapy-session.jpg" alt="Ejemplo de seguimiento después del plan de rehabilitación" loading="lazy">
+            <span class="progress-label">Durante / después</span>
+          </figure>
+          <div class="progress-card-content">
+            <h3>Progreso acompañado</h3>
+            <p>Ejercicios progresivos, seguimiento constante y ajustes según la evolución.</p>
+          </div>
+        </article>
+      </div>
+      <p class="disclaimer">Las imágenes son ilustrativas. Los resultados varían según el caso y no constituyen una garantía médica.</p>
+    </section>
+
+    <section id="horarios" class="reveal">
+      <div class="panel booking">
+        <div>
+          <h2>Ubicación y horarios</h2>
+          <p style="color:var(--muted)"><strong>Cra. 80 #35-09 int 201</strong>, Laureles - Estadio, Medellín</p>
+          <p style="color:var(--muted)">Lun, Mar, Jue y Vie: 6:00 a. m. – 7:00 p. m.<br>Miércoles: 6:00 a. m. – 8:00 p. m.<br>Sábado: 6:00 a. m. – 2:00 p. m.<br>Domingo: Cerrado</p>
+          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Cultura+Fisio+Laureles+Medellin" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
+        </div>
+        <div id="cita" class="card">
+          <label for="patient-name">Tu nombre</label>
+          <input id="patient-name" type="text" autocomplete="name" maxlength="80" placeholder="Ej. Juliana">
+          <label for="reason">Motivo de consulta</label>
+          <select id="reason">
+            <option>Valoración inicial</option>
+            <option>Postoperatorio y fracturas</option>
+            <option>Sesiones de control</option>
+            <option>Disponibilidad de horario</option>
+          </select>
+          <button class="btn btn-accent" id="wa-submit" type="button" style="width:100%">
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.59 5.97L.03 24l6.23-1.63a11.98 11.98 0 0 0 5.78 1.47h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41ZM12.05 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.82 9.82 0 0 1-1.51-5.25 9.87 9.87 0 0 1 9.88-9.88 9.8 9.8 0 0 1 6.99 2.9 9.8 9.8 0 0 1 2.89 6.98 9.89 9.89 0 0 1-9.88 9.85Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            Continuar en WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Qué necesito llevar a la primera cita?</summary>
+        <p>Si cuentas con órdenes médicas, imágenes o indicaciones previas, compártelas por WhatsApp para orientar mejor tu agenda.</p>
+      </details>
+      <details>
+        <summary>¿Cómo confirmo cupo en horarios tempranos?</summary>
+        <p>Escríbenos al 321 849 5162 para validar disponibilidad en las franjas de la mañana o de miércoles hasta las 8:00 p. m.</p>
+      </details>
+      <details>
+        <summary>¿Cuántas sesiones necesita mi proceso?</summary>
+        <p>La cantidad depende de la valoración inicial, tu condición y tus objetivos. El profesional definirá la frecuencia y revisará el plan durante el proceso.</p>
+      </details>
+      <details>
+        <summary>¿Atienden procesos postoperatorios o deportivos?</summary>
+        <p>Sí. Puedes consultar por recuperación postoperatoria, fracturas, movilidad, sesiones de control y otras necesidades de rehabilitación.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Cultura Fisio S.A.S · Sede Laureles, Medellín · Tel. 321 849 5162</div>
+  </footer>
+
+  <button class="btn wa-dock" id="wa-dock" type="button" aria-label="Consultar por WhatsApp" title="Consultar por WhatsApp">
+    <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.59 5.97L.03 24l6.23-1.63a11.98 11.98 0 0 0 5.78 1.47h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41ZM12.05 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.82 9.82 0 0 1-1.51-5.25 9.87 9.87 0 0 1 9.88-9.88 9.8 9.8 0 0 1 6.99 2.9 9.8 9.8 0 0 1 2.89 6.98 9.89 9.89 0 0 1-9.88 9.85Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+  </button>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const PHONE = "573218495162";
+      const nameInput = document.getElementById("patient-name");
+      const reasonSelect = document.getElementById("reason");
+      const waSubmit = document.getElementById("wa-submit");
+      const waDock = document.getElementById("wa-dock");
+
+      function getWhatsAppUrl() {
+        const name = nameInput.value.trim().replace(/\s+/g, " ");
+        const reason = reasonSelect.value;
+        const greeting = name ? `soy ${name}. ` : "";
+        const message = `Hola, ${greeting}Quisiera consultar cita en Cultura Fisio Laureles para: ${reason}.`;
+        return `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
+      }
+
+      function openWhatsApp() {
+        window.open(getWhatsAppUrl(), "_blank", "noopener,noreferrer");
+      }
+
+      waSubmit.addEventListener("click", openWhatsApp);
+      waDock.addEventListener("click", openWhatsApp);
+
+      document.querySelectorAll(".pick").forEach((button) => {
+        button.addEventListener("click", () => {
+          reasonSelect.value = button.dataset.m;
+          document.getElementById("cita").scrollIntoView({ behavior: "smooth", block: "start" });
+          nameInput.focus({ preventScroll: true });
+        });
+      });
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+      } else {
+        document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
